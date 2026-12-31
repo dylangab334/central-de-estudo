@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Central de Estudos ENEM 2027</title>
+<meta name="claude:search" content="Central de estudos para o ENEM 2027 com cronômetro, planejamento, pastas de anotações, biblioteca, revisões, exercícios, metas e gráficos de evolução. Visual de caderno em azul-marinho, creme e rosa antigo.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#24364f;--cream:#f7f1e6;--paper:#fffdf8;--rose:#b9787f;--rose2:#f1dcdb;--gold:#b08d4f;--line:#e4d9c6;--ink:#2b2e38;--mute:#736e66;--red:#b0453f;--yel:#c99a2e;--grn:#4f7d5c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream) radial-gradient(#00000009 1px,transparent 1px) 0 0/7px 7px;color:var(--ink);font:16px/1.5 'Nunito Sans',system-ui,sans-serif}
+.wrap{max-width:1000px;margin:auto;padding:16px}
+header{background:var(--navy);color:var(--cream);border-radius:14px;padding:22px 24px;border-bottom:4px double var(--gold)}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;margin:0}h1{font-size:30px}h2{font-size:19px;margin-bottom:10px;color:var(--navy)}
+header p{margin:4px 0 0;opacity:.85}
+nav{display:flex;gap:6px;overflow-x:auto;padding:12px 0}
+button{font:700 14px 'Nunito Sans',system-ui,sans-serif;border:1px solid var(--navy);background:var(--navy);color:var(--cream);border-radius:8px;padding:9px 14px;cursor:pointer;white-space:nowrap}
+button.alt,nav button{background:var(--paper);color:var(--navy);border-color:var(--line)}
+nav button[aria-current=page],button.alt.on{background:var(--rose2);border-color:var(--rose)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-bottom:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:0 2px 8px #24364f0d;min-width:0;margin-bottom:14px}
+.grid>.card{margin:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+label{display:flex;flex-direction:column;font-size:12px;color:var(--mute);flex:1;min-width:110px}
+input,select,textarea{font:16px 'Nunito Sans',system-ui,sans-serif;padding:8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);width:100%}
+textarea{min-height:220px;line-height:1.7}
+.clock{font:600 46px Fraunces,Georgia,serif;font-variant-numeric:tabular-nums;color:var(--navy)}
+.bar{height:9px;background:#eee5d6;border-radius:9px;overflow:hidden;margin:4px 0 10px}.bar i{display:block;height:100%}
+.stats{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin-bottom:14px}
+.stat{background:var(--rose2);border-radius:12px;padding:12px}.stat:nth-child(even){background:#e3e7ee}.stat b{display:block;font:600 24px Fraunces,Georgia,serif}
+ul{list-style:none;padding:0;margin:12px 0 0}li{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:9px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+li.done span{text-decoration:line-through;color:var(--mute)}
+.x{background:none;border:0;color:var(--mute);padding:4px 8px}
+.empty,small{color:var(--mute)}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:12px}
+.today{background:var(--rose2);font-weight:700}
+li a{color:var(--navy)}
+main{transition:opacity .15s,transform .15s}
+main.out{opacity:0;transform:translateY(-8px)}
+.enter .anim{animation:var(--fx,rise) .5s cubic-bezier(.2,.7,.3,1) backwards;animation-delay:calc(var(--i)*80ms)}
+.enter .bar i{animation:grow .9s .25s cubic-bezier(.2,.7,.3,1) backwards;transform-origin:left}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+@keyframes side{from{opacity:0;transform:translateX(-34px)}}
+@keyframes folder{from{opacity:0;transform:perspective(800px) rotateX(-18deg) translateY(12px);transform-origin:top}}
+@keyframes book{from{opacity:0;transform:perspective(900px) rotateY(22deg);transform-origin:left}}
+@keyframes turn{from{opacity:0;transform:rotate(-2.5deg) translateY(18px)}}
+@keyframes right{from{opacity:0;transform:translateX(34px)}}
+@keyframes up{from{opacity:0;transform:translateY(46px) scale(.97)}}
+@keyframes pop{from{opacity:0;transform:scale(.9)}}
+@keyframes fade{from{opacity:0;filter:blur(6px)}}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes beat{50%{opacity:.6}}
+.clock.run{animation:beat 2s ease-in-out infinite}
+button,.stat,.card,input,select,textarea{transition:transform .2s,box-shadow .2s,background-color .25s,border-color .25s}
+button:active{transform:scale(.95)}
+@media(hover:hover){button:hover{transform:translateY(-2px);box-shadow:0 4px 10px #24364f26}.stat:hover{transform:translateY(-3px)}.card:hover{box-shadow:0 8px 22px #24364f1a}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><small id="date" style="color:#d9c9a3"></small><h1>Central de Estudos</h1><p>ENEM 2027 · rumo ao Design de Moda</p></header>
+<nav id="nav"></nav>
+<main id="main"></main>
+</div>
+<script>
+const KEY='central-enem-v1';
+const MATS=['Matemática','Português','Redação','Literatura','Física','Química','Biologia','História','Geografia','Filosofia e Sociologia','Inglês ou Espanhol'];
+const ROTINA=['Livre','Matemática','Português','Ciências da Natureza','Ciências Humanas','Revisão','Redação'];
+const TABS=['Início','Planejamento','Matérias','Biblioteca','Revisões','Exercícios','Evolução','Metas','Métricas'];
+const blank=()=>({goals:{h:1,q:10,w:6},sessions:[],plan:[],folders:MATS.slice(0,3).map((n,i)=>({id:'f'+i,name:n})),notes:[],lib:[],ex:[],reviews:[],provas:[],timer:null});
+let S=blank(),stored=true;
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(blank(),JSON.parse(r))}catch(e){stored=false}
+const FX=['rise','side','folder','book','turn','right','up','pop','fade'];
+let shown=null,leaving=0,tab='Início',folder=null,note=null,msg='';
+const $=id=>document.getElementById(id);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){stored=false}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const today=()=>iso(new Date());
+const br=s=>s.split('-').reverse().join('/');
+const monday=(back=0)=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7)-7*back);return d};
+const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const hm=m=>`${Math.floor(m/60)}h ${String(Math.round(m%60)).padStart(2,'0')}min`;
+const sum=(a,f)=>a.reduce((t,x)=>t+f(x),0);
+const mins=f=>sum(S.sessions.filter(f),x=>x.min);
+const bar=(v,g)=>{const p=g?v/g*100:0;return `<div class="bar"><i style="width:${Math.min(p,100)}%;background:var(--${p>=100?'grn':p>=10?'yel':'red'})"></i></div>`};
+const sel=(id,v)=>`<label>Matéria<select id="${id}">${MATS.map(m=>`<option${m===v?' selected':''}>${m}</option>`).join('')}</select></label>`;
+const inp=(id,l,type='text',v='')=>`<label>${l}<input id="${id}" type="${type}" value="${esc(v)}"${type==='number'?' min="0" step="any"':''}></label>`;
+const list=(a,f)=>a.length?`<ul>${a.map(f).join('')}</ul>`:'<p class="empty">Nada registrado ainda. Seus registros aparecem aqui.</p>';
+const del=(k,id)=>`<button class="x" data-a="del" data-k="${k}" data-id="${id}" aria-label="Excluir">✕</button>`;
+const card=(t,b)=>`<section class="card"><h2>${t}</h2>${b}</section>`;
+const stats=a=>`<div class="stats">${a.map(([l,v])=>`<div class="stat">${l}<b>${v}</b></div>`).join('')}</div>`;
+const num=id=>Math.max(0,parseFloat($(id).value)||0);
+const val=id=>$(id).value.trim();
+const pct=(a,f)=>f?Math.round(a/f*100):0;
+
+function topics(){const t={};S.ex.forEach(e=>{const k=e.materia+'|'+e.assunto;t[k]??={k,materia:e.materia,assunto:e.assunto,f:0,a:0,hard:false,at:0};const o=t[k];o.f+=e.feitas;o.a+=e.acertos;o.hard=e.hard;o.at=Math.max(o.at,e.at)});return Object.values(t)}
+
+const V={
+'Início'(){const d=today(),w=iso(monday()),m=d.slice(0,7),wm=mins(x=>x.d>=w),qd=sum(S.ex.filter(e=>e.d===d),e=>e.feitas),wd=new Date().getDay();
+ const next=S.provas.filter(p=>p.date>=d).sort((a,b)=>a.date.localeCompare(b.date));
+ return `<div class="grid">${card('Cronômetro',`<div class="clock" id="clock">00:00:00</div><div class="row">${sel('tm',S.timer?.materia||(MATS.includes(ROTINA[wd])?ROTINA[wd]:MATS[0]))}<button data-a="timer">${S.timer?'Parar e salvar':'Começar'}</button></div>`)}
+ ${card('Esqueceu o cronômetro?',`<div class="row">${sel('mm')}${inp('md','Dia','date',d)}${inp('mh','Horas','number')}${inp('mi','Minutos','number')}<button data-a="manual">Registrar</button></div>`)}
+ ${card('Meta de hoje',wd===0?'<p>Domingo é dia livre. Descanse sem culpa. 🌷</p>':`Estudo: <b>${hm(mins(x=>x.d===d))}</b> de ${S.goals.h}h${bar(mins(x=>x.d===d),S.goals.h*60)}Questões: <b>${qd}</b> de ${S.goals.q}${bar(qd,S.goals.q)}`)}
+ ${card('Semana',`<b>${hm(wm)}</b> de ${S.goals.w}h (${pct(wm,S.goals.w*60)}%)${bar(wm,S.goals.w*60)}<div class="days">${['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'].map((n,i)=>{const k=iso(add(monday(),i));return `<div class="${k===d?'today':''}">${n}<br>${(mins(x=>x.d===k)/60).toFixed(1)}h</div>`}).join('')}</div>`)}</div>
+ ${stats([['Total no mês',hm(mins(x=>x.d.startsWith(m)))],['Dias de estudo',new Set(S.sessions.map(x=>x.d)).size],['Total estudado',hm(mins(()=>1))],['Revisões feitas',S.reviews.length],['Questões feitas',sum(S.ex,e=>e.feitas)]])}
+ ${card('Rotina da semana',`<ul>${[1,2,3,4,5,6,0].map(i=>`<li class="${i===wd?'today':''}"><span>${['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'][i]}</span><span>${ROTINA[i]}</span></li>`).join('')}</ul>`)}
+ ${card('Contagem regressiva',next.length?`<ul>${next.map(p=>`<li><span>${esc(p.name)} · ${br(p.date)}</span><b>${Math.round((new Date(p.date+'T12:00')-new Date(d+'T12:00'))/864e5)} dias</b></li>`).join('')}</ul>`:'<p class="empty">Cadastre a data da prova na aba Metas.</p>')}`},
+'Planejamento'(){return card('O que estudar',`<div class="row">${sel('pm')}${inp('pa','Assunto')}<label>Prioridade<select id="pp"><option>Alta</option><option>Média</option><option>Baixa</option></select></label><button data-a="plan">Adicionar</button></div>${list(S.plan,p=>`<li class="${p.done?'done':''}"><input type="checkbox" style="width:20px" data-a="check" data-id="${p.id}" aria-label="Concluído" ${p.done?'checked':''}><span style="flex:1">${esc(p.materia)} · ${esc(p.assunto)} <small>${p.prio}</small></span>${del('plan',p.id)}</li>`)}`)},
+'Matérias'(){const f=S.folders.find(x=>x.id===folder)||S.folders[0];folder=f?.id;const n=S.notes.find(x=>x.id===note&&x.folder===folder);
+ return card('Pastas por matéria',`<div class="row">${inp('fn','Nova pasta')}<button data-a="folder">Criar pasta</button></div><div class="row" style="margin-top:12px">${S.folders.map(x=>`<button class="alt${x.id===folder?' on':''}" data-a="open" data-id="${x.id}">📁 ${esc(x.name)}</button>`).join('')}</div>`)+(f?card(esc(f.name),`${inp('nt','Título do caderno ou anotação','text',n?.title||'')}<label>Anotação<textarea id="nx">${esc(n?.text||'')}</textarea></label><div class="row" style="margin-top:8px"><button data-a="note">Salvar anotação</button><button class="alt" data-a="newnote">Nova em branco</button></div>${list(S.notes.filter(x=>x.folder===folder),x=>`<li><button class="alt" data-a="edit" data-id="${x.id}">${esc(x.title)}</button><small style="flex:1">${br(x.d)}</small>${del('notes',x.id)}</li>`)}`):'')},
+'Biblioteca'(){return card('Biblioteca',`<p>Guarde livros, apostilas, videoaulas e links.</p><div class="row">${inp('lt','Título')}${sel('lm')}${inp('ll','Link (se tiver)','url')}<button data-a="lib">Adicionar</button></div>${list(S.lib,x=>`<li><span style="flex:1">${/^https?:\/\//i.test(x.link)?`<a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.title)}</a>`:esc(x.title)} <small>${esc(x.materia)}</small></span>${del('lib',x.id)}</li>`)}`)},
+'Revisões'(){const due=topics().filter(t=>(pct(t.a,t.f)<70||t.hard)&&!S.reviews.some(r=>r.k===t.k&&r.at>t.at));
+ return card('Para revisar',`<p>Entra aqui o assunto com menos de 70% de acertos ou marcado como difícil.</p>${list(due,t=>`<li><span>${esc(t.materia)} · ${esc(t.assunto)} <small>${pct(t.a,t.f)}%</small></span><button data-a="review" data-id="${esc(t.k)}">Revisei</button></li>`)}`)+card('Revisões feitas',list([...S.reviews].reverse(),r=>`<li><span>${esc(r.k.replace('|',' · '))}</span><small>${br(r.d)}</small></li>`))},
+'Exercícios'(){const f=sum(S.ex,e=>e.feitas),a=sum(S.ex,e=>e.acertos);
+ return card('Registrar exercícios',`<div class="row">${sel('em')}${inp('ea','Assunto')}${inp('ed','Dia','date',today())}${inp('ef','Feitas','number')}${inp('ec','Acertos','number')}<label style="flex-direction:row;gap:6px;align-items:center"><input id="eh" type="checkbox" style="width:20px">Tive dificuldade</label><button data-a="ex">Salvar</button></div>`)+stats([['Feitas',f],['Acertos',a],['Erros',f-a],['Aproveitamento',pct(a,f)+'%']])+card('Histórico',list([...S.ex].reverse(),e=>`<li><span style="flex:1">${br(e.d)} · ${esc(e.materia)} · ${esc(e.assunto)}</span><b>${e.acertos}/${e.feitas}</b>${del('ex',e.id)}</li>`))},
+'Evolução'(){const w=[7,6,5,4,3,2,1,0].map(i=>{const s=iso(monday(i)),e=iso(add(monday(i),6));return{s,m:mins(x=>x.d>=s&&x.d<=e)}}),max=Math.max(...w.map(x=>x.m),S.goals.w*60);
+ const by=MATS.map(m=>{const l=S.ex.filter(e=>e.materia===m);return{m,f:sum(l,e=>e.feitas),a:sum(l,e=>e.acertos)}}).filter(x=>x.f);
+ return card('Horas nas últimas 8 semanas',w.map(x=>`Semana de ${br(x.s).slice(0,5)}: <b>${hm(x.m)}</b><div class="bar"><i style="width:${max?x.m/max*100:0}%;background:var(--rose)"></i></div>`).join(''))+card('Acertos por matéria',by.length?by.map(x=>`${x.m}: <b>${pct(x.a,x.f)}%</b><div class="bar"><i style="width:${pct(x.a,x.f)}%;background:var(--navy)"></i></div>`).join(''):'<p class="empty">Registre exercícios para ver sua evolução.</p>')+card('Sessões de estudo',list([...S.sessions].reverse().slice(0,30),x=>`<li><span style="flex:1">${br(x.d)} · ${esc(x.materia)}</span><b>${hm(x.min)}</b>${del('sessions',x.id)}</li>`))},
+'Metas'(){return card('Minhas metas',`<div class="row">${inp('gh','Horas por dia','number',S.goals.h)}${inp('gq','Questões por dia','number',S.goals.q)}${inp('gw','Horas por semana','number',S.goals.w)}<button data-a="goals">Salvar metas</button></div><p><small>Barras: vermelho abaixo de 10%, amarelo de 10% a 99%, verde a partir de 100%.</small></p>`)+card('Provas e simulados',`<div class="row">${inp('vn','Nome da prova')}${inp('vd','Data','date')}<button data-a="prova">Adicionar</button></div>${list(S.provas,p=>`<li><span style="flex:1">${esc(p.name)}</span><small>${br(p.date)}</small>${del('provas',p.id)}</li>`)}`)},
+'Métricas'(){const months=[...new Set([...S.sessions,...S.ex].map(x=>x.d.slice(0,7)))].sort().reverse();
+ return card('Métricas por mês',list(months,m=>{const e=S.ex.filter(x=>x.d.startsWith(m)),f=sum(e,x=>x.feitas),a=sum(e,x=>x.acertos);return `<li><b>${br(m)}</b><span>${hm(mins(x=>x.d.startsWith(m)))} · ${f} questões · ${pct(a,f)}% de acertos</span></li>`}))+card('Cópia de segurança',`<p>Seus dados ficam salvos só neste aparelho e navegador. De vez em quando, copie o texto abaixo e guarde nas suas notas. Para restaurar, cole o texto guardado e toque em Restaurar (substitui os dados atuais).</p><label>Cópia<textarea id="bk" style="min-height:110px"></textarea></label><div class="row" style="margin-top:8px"><button data-a="copy">Gerar e copiar</button><button class="alt" data-a="restore">Restaurar</button></div>`)}
+};
+
+function render(){
+ $('date').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ $('nav').innerHTML=TABS.map(t=>`<button data-a="tab" data-id="${t}"${t===tab?' aria-current="page"':''}>${t}</button>`).join('');
+ $('main').innerHTML=(stored?'':'<p class="card">Este navegador não está salvando os dados. Faça uma cópia na aba Métricas.</p>')+(msg?`<p class="card" role="status">${msg}</p>`:'')+V[tab]();
+ msg='';tick();
+ const m=$('main'),enter=shown!==tab;shown=tab;m.className=enter?'enter':'';
+ if(enter){m.style.setProperty('--fx',FX[TABS.indexOf(tab)]);m.querySelectorAll(':scope>.card,.grid>.card,.stats>.stat').forEach((e,i)=>{e.classList.add('anim');e.style.setProperty('--i',Math.min(i,8))})}
+}
+function tick(){const c=$('clock');if(!c)return;const s=S.timer?Math.floor((Date.now()-S.timer.start)/1000):0;c.classList.toggle('run',!!S.timer);c.textContent=[s/3600,s/60%60,s%60].map(n=>String(Math.floor(n)).padStart(2,'0')).join(':')}
+setInterval(tick,1000);
+
+const need=(ok,t)=>{if(!ok)msg=t;return ok};
+const A={
+tab:id=>{tab=id},
+timer(){if(!S.timer){S.timer={start:Date.now(),materia:val('tm')};return}const min=(Date.now()-S.timer.start)/60000;if(need(min>=1,'Menos de 1 minuto: não foi salvo.'))S.sessions.push({id:uid(),d:iso(new Date(S.timer.start)),materia:val('tm'),min:Math.round(min)});S.timer=null},
+manual(){const min=Math.round(num('mh')*60+num('mi'));if(need(min>0&&val('md'),'Informe o dia e o tempo estudado.'))S.sessions.push({id:uid(),d:val('md'),materia:val('mm'),min})},
+plan(){if(need(val('pa'),'Escreva o assunto.'))S.plan.push({id:uid(),materia:val('pm'),assunto:val('pa'),prio:val('pp'),done:false})},
+check(id){const p=S.plan.find(x=>x.id===id);p.done=!p.done},
+folder(){if(need(val('fn'),'Dê um nome à pasta.')){folder=uid();S.folders.push({id:folder,name:val('fn')});note=null}},
+open(id){folder=id;note=null},
+note(){if(!need(val('nt')||val('nx'),'Escreva algo antes de salvar.'))return keep();let n=S.notes.find(x=>x.id===note&&x.folder===folder);if(!n){n={id:uid(),folder};S.notes.push(n);note=n.id}Object.assign(n,{title:val('nt')||'Sem título',text:$('nx').value,d:today()});msg='Anotação salva.'},
+newnote(){note=null},
+edit(id){note=id},
+lib(){if(need(val('lt'),'Escreva o título.'))S.lib.push({id:uid(),title:val('lt'),materia:val('lm'),link:val('ll')})},
+ex(){const f=Math.round(num('ef')),a=Math.round(num('ec'));if(need(val('ea')&&val('ed')&&f>0&&a<=f,'Preencha assunto, dia e quantidade. Acertos não podem passar das feitas.'))S.ex.push({id:uid(),at:Date.now(),materia:val('em'),assunto:val('ea'),d:val('ed'),feitas:f,acertos:a,hard:$('eh').checked});else return keep()},
+review(k){S.reviews.push({k,d:today(),at:Date.now()})},
+goals(){S.goals={h:num('gh'),q:num('gq'),w:num('gw')};msg='Metas salvas.'},
+prova(){if(need(val('vn')&&val('vd'),'Informe o nome e a data.'))S.provas.push({id:uid(),name:val('vn'),date:val('vd')})},
+copy(){const t=JSON.stringify(S);$('bk').value=t;$('bk').select();navigator.clipboard?.writeText(t).catch(()=>{});return true},
+restore(){try{const d=JSON.parse($('bk').value),b=blank();if(!Array.isArray(d.sessions))throw 0;for(const k in b)if(Array.isArray(b[k])&&!Array.isArray(d[k]))d[k]=b[k];S=Object.assign(b,d);msg='Dados restaurados.'}catch(e){msg='Esse texto não é uma cópia válida.';return keep()}}
+};
+// mantém o que foi digitado quando só é preciso mostrar um aviso
+const fields=()=>Object.fromEntries([...document.querySelectorAll('#main [id]')].filter(e=>/INPUT|SELECT|TEXTAREA/.test(e.tagName)).map(e=>[e.id,e.type==='checkbox'?e.checked:e.value]));
+const fill=f=>{for(const id in f){const e=$(id);if(e)e.type==='checkbox'?e.checked=f[id]:e.value=f[id]}};
+function keep(){const f=fields(),m=msg;msg=m;render();fill(f);return true}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const{a,id,k}=b.dataset;
+ if(a==='tab'){clearTimeout(leaving);if(id===tab){$('main').classList.remove('out');return}$('main').classList.add('out');leaving=setTimeout(()=>{tab=id;render()},matchMedia('(prefers-reduced-motion:reduce)').matches?0:150);return}
+ if(a==='del'){if(b.textContent!=='Excluir?'){b.textContent='Excluir?';setTimeout(()=>b.textContent='✕',3000);return}S[k]=S[k].filter(x=>x.id!==id)}
+ else if(A[a](id))return;
+ save();render()});
+const start=d=>{if(d.tab){tab=d.tab;folder=d.folder;note=d.note}render();fill(d.f)};
+window.claude?.hot?.snapshot?.(()=>({tab,folder,note,f:fields()}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+</script>
+</body>
+</html>
